@@ -198,10 +198,10 @@
             },
             "url": [
                 "https://github.com/nf-core/raredisease",
-                "https://nf-co.re/raredisease/4.0.0/"
+                "https://nf-co.re/raredisease/4.0.1/"
             ],
             "version": [
-                "4.0.0"
+                "4.0.1"
             ]
         },
         {

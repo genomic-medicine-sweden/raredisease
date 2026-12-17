@@ -82,6 +82,7 @@ workflow PREPARE_REFERENCES {
         ch_shiftfasta_mtintervals      = channel.empty()
         ch_shiftfasta_mtshiftintervals = channel.empty()
         ch_target_bed_gz_tbi           = channel.value([[:],[],[]])
+        ch_target_bed_uncompressed     = channel.value([[:], []])
         ch_target_intervals            = channel.empty()
         ch_vcfanno_extra               = channel.value([[]])
         ch_vep_resources               = channel.value([[:], []])
@@ -224,6 +225,7 @@ workflow PREPARE_REFERENCES {
                 ch_target_bed,
                 ch_genome_fai.map { _meta, fai -> return fai }
             )
+            ch_target_bed_uncompressed = BEDTOOLS_PAD_TARGET_BED.out.bed
             ch_target_bed_gz_tbi = TABIX_BGZIPINDEX_PADDED_BED(BEDTOOLS_PAD_TARGET_BED.out.bed).gz_index
 
             ch_target_intervals = GATK_BILT(ch_target_bed, ch_genome_dict).interval_list.map{ _meta, inter -> inter}.collect()
@@ -300,6 +302,7 @@ workflow PREPARE_REFERENCES {
         mtshift_fasta             = ch_mtshift_fasta               // channel:[ val(meta), path(fasta) ]
         mtshift_intervals         = ch_shiftfasta_mtshiftintervals // channel:[ path(intervals) ]
         target_bed                = ch_target_bed_gz_tbi.collect() // channel:[ val(meta), path(bed), path(tbi) ]
+        target_bed_uncompressed   = ch_target_bed_uncompressed   // channel:[ val(meta), path(bed) ]
         target_intervals          = ch_target_intervals            // channel:[ path(interval_list) ]
         vcfanno_extra             = ch_vcfanno_extra               // channel:[ [path(vcf), path(tbi)] ]
         vep_resources             = ch_vep_resources               // channel:[ val(meta), path(cache) ]
