@@ -220,6 +220,7 @@ workflow NFCORE_RAREDISEASE {
     ch_mtshift_fasta            = ch_references.mtshift_fasta
     ch_mtshift_intervals        = ch_references.mtshift_intervals
     ch_target_bed               = ch_references.target_bed
+    ch_target_bed_uncompressed  = ch_references.target_bed_uncompressed
     ch_target_intervals         = ch_references.target_intervals
     ch_vcfanno_extra            = ch_references.vcfanno_extra
     ch_vep_cache                = ch_references.vep_resources
@@ -256,7 +257,7 @@ workflow NFCORE_RAREDISEASE {
     ch_snv_call_region          = val_snv_call_region
                                     ? channelFromPathWithMeta(val_snv_call_region, true)
                                     : (val_analysis_type.equals("wes")
-                                        ? ch_target_bed.map { meta, bed, _tbi -> [meta, bed] }
+                                        ? ch_target_bed_uncompressed
                                         : channel.value([[:], []]))
     ch_ml_model                 = channelFromPathWithMeta(val_ml_model, true)
     ch_variant_catalog          = channelFromPathWithMeta(val_variant_catalog, true)
