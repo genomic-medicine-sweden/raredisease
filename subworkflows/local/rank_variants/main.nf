@@ -25,9 +25,11 @@ workflow RANK_VARIANTS {
 
         GENMOD_MODELS(ch_models_in, ch_reduced_penetrance)
 
-        ch_score_in = GENMOD_MODELS.out.vcf.combine(ch_pedfile)
+        ch_score_in = GENMOD_MODELS.out.vcf
+            .combine(ch_pedfile)
+            .combine(ch_score_config)
 
-        GENMOD_SCORE(ch_score_in, ch_score_config)
+        GENMOD_SCORE(ch_score_in)
 
         GENMOD_COMPOUND(GENMOD_SCORE.out.vcf)
 

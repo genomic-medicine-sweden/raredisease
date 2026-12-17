@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fix WES SNV calling with DeepVariant 1.6.1 by passing the generated uncompressed padded target BED to `--regions`, while retaining the compressed and indexed BED for other consumers. WGS remains unrestricted when `--snv_call_region` is unset.
 
+### `Changed`
+
+- Update `RANK_VARIANTS` to pass the VCF, family file, and score configuration together in the input tuple required by the updated `genmod/score` module.
+
+### Tool updates
+
+- Update the nf-core `genmod/annotate`, `genmod/compound`, `genmod/models`, and `genmod/score` modules to GenMod 3.13.0.
+
 ## 4.0.0 - Papa Smurf [2026-11-27]
 
 ### `Added`
