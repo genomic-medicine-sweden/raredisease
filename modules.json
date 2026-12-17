@@ -278,22 +278,22 @@
                     },
                     "genmod/annotate": {
                         "branch": "master",
-                        "git_sha": "7557033683e4016e7d474a23445f75deae2fb729",
+                        "git_sha": "254fc644ab1da4bf8ba16cdce90c4e41ddd09861",
                         "installed_by": ["modules"]
                     },
                     "genmod/compound": {
                         "branch": "master",
-                        "git_sha": "7557033683e4016e7d474a23445f75deae2fb729",
+                        "git_sha": "254fc644ab1da4bf8ba16cdce90c4e41ddd09861",
                         "installed_by": ["modules"]
                     },
                     "genmod/models": {
                         "branch": "master",
-                        "git_sha": "7557033683e4016e7d474a23445f75deae2fb729",
+                        "git_sha": "254fc644ab1da4bf8ba16cdce90c4e41ddd09861",
                         "installed_by": ["modules"]
                     },
                     "genmod/score": {
                         "branch": "master",
-                        "git_sha": "7557033683e4016e7d474a23445f75deae2fb729",
+                        "git_sha": "254fc644ab1da4bf8ba16cdce90c4e41ddd09861",
                         "installed_by": ["modules"]
                     },
                     "gens/preparecovandbaf": {
